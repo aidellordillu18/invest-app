@@ -1,0 +1,33 @@
+name: Build APK
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: android-actions/setup-android@v3
+      - run: sdkmanager "platforms;android-34" "build-tools;34.0.0"
+      - run: npm i -g cordova@12
+      - run: cordova platform add android@13
+      - run: cordova plugin add cordova-plugin-file cordova-plugin-x-socialsharing cordova-plugin-statusbar
+      - run: cordova build android --debug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: INvest-apk
+          path: platforms/android/app/build/outputs/apk/debug/app-debug.apk
+      - name: Publish ke Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v1.0.${{ github.run_number }}" \
+            platforms/android/app/build/outputs/apk/debug/app-debug.apk \
+            --title "INvest v1.0.${{ github.run_number }}" \
+            --notes "APK debug. Download app-debug.apk lalu install."
