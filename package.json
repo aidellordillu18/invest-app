@@ -1,0 +1,13 @@
+{
+  "name": "com.angki.invest",
+  "displayName": "INvest",
+  "version": "1.0.0",
+  "description": "Simulasi investasi bunga kompon",
+  "scripts": {
+    "setup": "cordova platform add ios && cordova plugin add cordova-plugin-file cordova-plugin-x-socialsharing cordova-plugin-statusbar",
+    "ios": "cordova build ios",
+    "open-ios": "open platforms/ios/INvest.xcworkspace"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

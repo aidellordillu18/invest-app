@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='utf-8'?>
+<widget id="com.angki.invest" version="1.0.0" xmlns="http://www.w3.org/ns/widgets" xmlns:cdv="http://cordova.apache.org/ns/1.0">
+    <name>INvest</name>
+    <description>Simulasi investasi bunga kompon: grafik, tabel proyeksi, dan kalkulator target.</description>
+    <author email="you@example.com" href="https://example.com">INvest</author>
+    <content src="index.html" />
+    <access origin="*" />
+    <allow-intent href="http://*/*" />
+    <allow-intent href="https://*/*" />
+
+    <preference name="DisallowOverscroll" value="true" />
+    <preference name="Orientation" value="portrait" />
+    <preference name="BackgroundColor" value="0xff0f0f2e" />
+    <preference name="StatusBarStyle" value="lightcontent" />
+    <preference name="StatusBarBackgroundColor" value="#0f0f2e" />
+
+    <platform name="ios">
+        <preference name="deployment-target" value="13.0" />
+        <preference name="scheme" value="app" />
+        <preference name="hostname" value="localhost" />
+        <preference name="WKWebViewOnly" value="true" />
+        <preference name="StatusBarOverlaysWebView" value="true" />
+        <icon src="res/icon.png" width="1024" height="1024" />
+    </platform>
+
+    <platform name="android">
+        <preference name="StatusBarOverlaysWebView" value="false" />
+        <preference name="AndroidWindowSplashScreenBackground" value="#0f0f2e" />
+        <icon src="res/icon.png" density="xxxhdpi" />
+    </platform>
+</widget>
